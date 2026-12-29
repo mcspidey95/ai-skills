@@ -81,7 +81,7 @@ When turning a reference clip into a motion-video blueprint, verify visually ins
    - Record BPM, key, section shifts, and beat-cut ratio vs chance.
    - **Provenance caution:** background music in AI-produced explainers is frequently Suno/AI-generated even when it sounds like stock — mark music source "unconfirmed" unless verified by platform label or audio fingerprinting.
    - Signal-only SFX detection in dense voice+music mixes has low precision; treat detected spikes as low-confidence candidates and verify visually against frame events (pop-ins, clicks, transitions).
-6. **Evidence discipline:** write "unconfirmed (leaning X, ~70%)" whenever pixels or audio are ambiguous. Never call paid generation or external transcription APIs without user confirmation.
+6. **Evidence discipline:** write "unconfirmed (leaning X, ~70%)" whenever pixels or audio are ambiguous. Stick strictly to local open-source transcription/TTS/audio tools — never use paid generation or cloud APIs.
 
 ## 3. Mixing Guardrails
 - Keep SFX sparse, dry, and tactile; leave **silence/ducking** right before the biggest reveal (`8–15 dB` drop or clean breath gap).

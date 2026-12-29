@@ -26,8 +26,7 @@ Plan, build, verify, and encode short code-first 3D films using Three.js, royalt
 ## Prerequisites
 
 - **Required (local, free):** Node.js, a modern Chromium/Chrome binary (with headless shell or CDP), Python 3.10+, and `ffmpeg`/`ffprobe` on `PATH`.
-- **Optional (free):** `yt-dlp` for fetching reference URLs, and royalty-free CC0/CC-BY assets (HDRIs, PBR textures, rigged GLBs) stored locally inside the project.
-- **Strictly optional (paid):** Generative video/image APIs (e.g., Seedance via kie.ai) or cloud TTS (e.g., ElevenLabs) only when the user explicitly opts in and supplies keys. Never invoke paid APIs without explicit confirmation.
+- **Optional (free/open-source):** `yt-dlp` for fetching reference URLs, local open-source TTS (e.g., Kokoro, Piper, or Chatterbox) for voiceover, and royalty-free CC0/CC-BY assets (HDRIs, PBR textures, rigged GLBs) stored locally inside the project. No paid APIs or cloud subscriptions are used.
 
 ## Pipeline (REAS → Test Clip → Full Short)
 
@@ -56,11 +55,10 @@ Work in a dedicated project folder (e.g., `film-3d/`). Keep every step determini
 - **Modest-GPU discipline:** cap `devicePixelRatio` at `<= 2`, prefer 1024px textures or KTX2, bake/freeze static shadows (`autoUpdate = false`), and keep draw calls lean.
 - **Evidence over optimism:** never claim a render looks clean until you have inspected the encoded MP4's frames.
 
-## Optional Paid Add-Ons (Strict Opt-In)
+## Audio & Voiceover (Local / Open-Source Only)
 
-Only when the user explicitly requests them and provides API keys:
-- **AI video inserts** (e.g., kie.ai / Seedance) for organic shots impractical in code — match reference framing and generate a dry-run plan before spending credits.
-- **Cloud voiceover/SFX** (e.g., ElevenLabs) — keep local `ffmpeg` mixing and caption timing authoritative.
+- Use local open-source TTS models (e.g., Kokoro, Piper, or equivalent) and royalty-free CC0/CC-BY music/SFX stored locally.
+- Keep `ffmpeg` mixing and caption timing authoritative. No paid voice/video APIs.
 
 ## References
 

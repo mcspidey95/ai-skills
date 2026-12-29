@@ -84,6 +84,12 @@ field.
 | Page weight looked like 5 MB | audit summed every responsive variant in the build | audit now estimates per page from referenced `src` |
 | Mobile hero hole | desktop `1fr` grid row stretched on a tall phone | explicit mobile rows |
 | Mobile display word breaks mid-word | a 4-letter display word at 26vw wrapped mid-word | `white-space: nowrap` + size from `cqi`/`vw` checked at 390 px |
+| Mobile module switcher tabs truncate | multi-word top-level pills (`Permit Completeness (UC1)`) clip at 390 px | render compact `<span className="sm:hidden">` short labels alongside `<span className="hidden sm:inline">` full labels |
+| Auth cookies missing during CDP/Playwright QA | every protected screenshot silently redirected to `/login` | hit the exact same hostname (`localhost` vs `127.0.0.1`) configured in `NEXT_PUBLIC_API_BASE_URL` for both login and page navigation |
+| React error #31 on nested API metadata | live record returned `{ iso_date, ... }` instead of a string | unwrap/normalize backend date or object fields through a typed helper before rendering JSX children |
+| Content truncated on view-to-editor handoff or silent list cap | clicking `Draft Decision` sliced quote text at 220/400 chars or a linked-items list stopped at 6 with no toggle | pass full untruncated quotes from both backend and click handlers; gate long lists behind a `Show all N` expand toggle |
+| Form POST rejects valid UI presets (HTTP 422) | UI stored lowercase strings while the backend schema validated uppercase literals and booleans | normalize request enums in the API client and verify both valid (200) and invalid (422) live POST calls in QA |
+| Export format button returns HTTP 400 | UI offered PDF/DOCX/CSV/JSON downloads while the backend omitted one format | exercise every export endpoint live during QA and assert HTTP 200 with non-empty byte length |
 
 ## QA checklist (tick with evidence)
 - [ ] audit.mjs: 0 FAIL; WARNs reviewed and fixed or justified

@@ -60,6 +60,17 @@ Design every view as if the reader is **non-technical, distracted, and has 30 se
   2. Draw one conclusion from what's shown (e.g. a plain summary indicator, status label, or
      comparison context — never raw unexplained numbers).
   3. Pick the obvious next action (one primary CTA visually separated from secondary actions).
+- **Semantic color coding & priority hierarchy (avoid monochrome wireframes):**
+  Passing WCAG contrast with uniform neutral gray cards is not clarity — equal visual weight
+  forces users to read every box just to find what matters. Assign a small, fixed,
+  theme-aware semantic token set (soft tinted surface, border, 3–4 px top or left stripe, and
+  tinted icon square — always paired with an icon + text label) for workflow state, priority/
+  severity, stance/sentiment, and media/context categories so eyes lock onto urgent items first.
+- **Guided progress rail & "Start Here" focal card:**
+  On multi-stage review, triage, or workflow apps, place a clickable step progress rail
+  (Done / Active `NEXT STEP` / Upcoming) near the top and lead the overview with a single
+  plain-English verdict/action card (1–2 sentence status digest + one unmistakable primary CTA
+  jumping straight to the next task).
 - **Progressive & staged disclosure (max 2 levels!):**
   Show only what most users need up front; reveal specialized options on demand with clear
   button labels ("strong information scent"). NN/g notes that **3+ disclosure levels cause
@@ -67,9 +78,12 @@ Design every view as if the reader is **non-technical, distracted, and has 30 se
   simplify the feature set instead of nesting more drawers/tabs/modals.
   - Use *staged disclosure* (linear steps) for sequential tasks (onboarding, checkout, wizards).
   - Keep *interdependent* decisions on one screen so users aren't flipping back and forth.
-- **Mental-model language (no internal jargon):**
+- **Mental-model language (no internal jargon or raw enums):**
   Use the words users think in, not database or industry acronyms (e.g. "Change my insurance",
-  not "Request QLE"). Explain domain terms once in context if they are legally required.
+  not "Request QLE"). Never render raw `snake_case` backend/database enum values (such as
+  `draft_review`, `ai_drafted`, `pending_review`) in visible labels, filters, or badges — map
+  every enum through a single plain-English label helper (`label`, `tone`, optional `hint`).
+  Explain domain terms once in context if they are legally required.
 - **Tabs over endless scroll for distinct tasks:** In research with non-expert users, clear
   top-level tabs help orient what exists inside a complex view without losing context in a
   long scroll.
@@ -78,11 +92,19 @@ Design every view as if the reader is **non-technical, distracted, and has 30 se
   Don't stack 3 control bars above row one. Keep all real UI labels, badges, and metadata at
   **12 px or larger** — `9–11 px` micro-text and uppercase mono pills everywhere break
   scannability for non-technical and low-vision users.
+- **Legend-to-matrix column parity:** When pairing an overall stacked summary bar above a side-by-side breakdown matrix (e.g. Topic × Stance), keep category order identical left-to-right across the legend and table columns so eyes map colors without mentally reordering.
 - **No surprise side effects & truthful reset controls:** Every control must do what its label
   promises (a KPI card filters or opens detail — never secretly flips currency, hijacks the
   active tab, or saves sticky `localStorage` route state that warps the next visit). A
   `Clear filters` / reset action must reset **every** active filter (including persisted scope
   toggles) so users are never stranded on a confusing empty state.
+- **Master-detail authoring & review workspaces:**
+  - Make the master queue sidebar collapsible (`Hide Queue` / `Show Queue (N)`) so reviewers can expand the editing canvas to full width for long-form drafting.
+  - Default supporting reference context (e.g. linked source quotes, prior history) to **collapsed** with a clear item-count header so primary editing controls sit immediately above the fold.
+  - Cross-tab action buttons (e.g. `Draft Decision`, `Edit`) must navigate directly to an **existing** linked record ("edit what exists") instead of opening a blank creation form pre-filled with a raw quote fragment. Only open a create form when no linked entity exists, seeded with a clean topic summary.
+- **Zero silent truncation in editorial, legal, and AI-draft views:** Never slice prose, quotes, redlines, or participant lists with hard character/item caps (`slice(0, N)`) in detail views, draft seeds, or exports. Use progressive disclosure (`Show all N items`) or full-height resizable boxes instead of hiding data silently.
+- **Synced media + transcript citation integrity:** When pairing audio/video playback with clickable transcript turns, enforce canonical one-turn-per-line formatting (`[HH:MM:SS] [PHASE] Speaker: text`, stripping markdown bold markers and inline mid-sentence timestamps) on both backend ingest and frontend parsing so phase-prefixed turns never swallow the next speaker, and align citation timestamps programmatically against actual verbatim quote locations.
+- **Compact mobile switcher labels:** At `<= 640px`, swap long top-level module tab labels for concise equivalents (e.g. `Hearings` | `Permits`) so sibling switchers fit comfortably without ellipsis truncation at `390px`.
 - **Anti-reskin & navigation integrity (for existing apps):**
   - Never confuse styling (fonts, colors, borders, radii) with UX redesign. Restyle LAST, after
     fixing navigation, click depth, and page structure.
@@ -151,6 +173,7 @@ arranged so visitors never feel lost or exhausted trying to get something done.
 - **Forms (GOV.UK Design System patterns):**
   - Start complex flows with one clear task/question group per step.
   - Keep visible `<label>`s above inputs (never placeholder-only labels).
+  - Size inputs to content length: any summary or prose field that can exceed ~50 characters must use a multi-line resizable `<textarea>` (never a single-line `<input>` that overflows horizontally), and give primary authoring/draft textareas generous height (`>= 240px` min height) for comfortable reading and editing.
   - Use short, single-sentence hint text for format/why (no links inside hint text).
   - Turn off browser-default ugly tooltips (`noValidate`) when providing custom validation.
   - On submit error: **keep every valid value the user typed** (never wipe the form!), show an

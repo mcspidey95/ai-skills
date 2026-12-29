@@ -112,6 +112,8 @@ for (const [u, html] of pages) {
     if (!strip(m[2]).trim() && !/aria-label=/.test(m[1])) add('FAIL', where, 'button with no accessible name');
   }
   if (/<div[^>]+onclick=/i.test(html)) add('FAIL', where, 'clickable <div> (use <button> or <a>)');
+  const posTab = html.match(/\btabindex=["']?([1-9]\d*)/i);
+  if (posTab) add('WARN', where, `positive tabindex="${posTab[1]}" disrupts natural keyboard focus order (use 0 or -1)`);
 
   // Flag em dashes and prose en dashes, but skip numeric/year ranges like 2024–2026 or 10–20.
   const dashes = (text.match(/—|(?<!\d)–|–(?!\d)/g) || []).length;

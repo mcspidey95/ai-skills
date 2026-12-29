@@ -1,6 +1,6 @@
 # AI Skills
 
-A curated collection of **30 Agent Skills** by **Manish Bhat** for **Antigravity**, **Claude Code**, **Codex**, **OpenCode**, and **Hermes Agent**.
+A curated collection of **32 Agent Skills** by **Manish Bhat** for **Antigravity**, **Claude Code**, **Codex**, **OpenCode**, and **Hermes Agent**.
 
 ## Self-Onboarding Template Model
 
@@ -15,12 +15,14 @@ When importing a templated skill, tell your agent: *"Onboard this skill with me.
 
 ---
 
-## Skills Catalog (30)
+## Skills Catalog (32)
 
-### Creative (1)
+### Creative (3)
 | Skill | Version | Mode | License | What it does |
 | :--- | :---: | :---: | :---: | :--- |
-| [`creative/emotional-design`](./creative/emotional-design) | `1.5.0` | Universal | MIT | Three-pillar UI/UX framework (**Visual**, **Emotional**, **Environmental / Spatial**) for Next.js sites & web apps — WCAG 2.2 AA, 2-Click Rule, phase checkpoints, and QA scripts (`contrast.mjs`, `shoot.mjs`, `audit.mjs`). Derived from `juliobsz`'s `awwwards` skill. |
+| [`creative/emotional-design`](./creative/emotional-design) | `2.0.0` | Universal | MIT | Cross-platform UI/UX hub (**Visual**, **Emotional**, **Environmental / Spatial**) for web apps, showcase/portfolio sites, mobile/Android, and desktop apps — platform routing, `cook`/judge loop (capped), motion anti-slop, optional retention psychology, WCAG 2.2 AA, 2-Click Rule, and QA scripts (`contrast.mjs`, `shoot.mjs`, `audit.mjs`). |
+| [`creative/3d-shorts`](./creative/3d-shorts) | `1.0.0` | Universal | MIT | Code-first 3D shorts via Three.js + headless Chrome/CDP frame QA + REAS style extraction (10–15s test clip first), shot-director blocking, free HDRIs/PBR/GLBs, and critique pass — no Blender required. |
+| [`creative/motion-video`](./creative/motion-video) | `1.0.0` | Universal | MIT | 2D motion graphics, product launch clips (angled 3D web-app flyovers), and 60s explainers — named motion recipes, anti-slop bans, beat-sync (`librosa`), and fresh-eyes review (pairs with `manim-video`). |
 
 ### Autonomous AI Agents (2)
 | Skill | Version | Mode | License | What it does |
@@ -107,7 +109,9 @@ Copy any `<category>/<skill-name>` folder into your agent's skills directory:
 ## Credits & License
 
 Individual skills retain their respective upstream attributions (`derived_from` in frontmatter):
-- **`emotional-design`:** Maintained by **Manish Bhat**; derived from `juliobsz`'s open-source `awwwards` skill (MIT).
+- **`emotional-design`:** Maintained by **Manish Bhat**; derived from `juliobsz`'s open-source `awwwards` skill (MIT), incorporating distilled workflows inspired by `Leonxlnx/cook` (MIT), `Tejashmakwana/motionmaxxing` (Apache-2.0), `pritamux/ui-perspective-shots` (MIT), and Tim Gabe's retention frameworks.
+- **`3d-shorts`:** Authored by **Manish Bhat**; distilled from `CloudAI-X/threejs-skills` (MIT), `bradautomates/claude-video` `skills/watch` (MIT), `JuneYaooo/rea-video` (Apache-2.0), and `AustinZ21/cinematic-skills` Shot Director (MIT).
+- **`motion-video`:** Authored by **Manish Bhat**; distilled from `Vincentwei1021/video-shotcraft` (Apache-2.0), `JuneYaooo/rea-video` (Apache-2.0), `Tejashmakwana/motionmaxxing` (Apache-2.0), `Leonxlnx/cinetic` (MIT), `petergyang/video-explainer` (MIT), and `pritamux/ui-perspective-shots` (MIT). Links upstream to `lemomo-ai/lemo-opuscar` without redistributing its CC BY-NC 4.0 docs.
 - **`obsidian`**, **`deep-research`** (from `grounded-citations`), **`antigravity-cli`**, **`gif-search`:** Substantially rewritten by **Manish Bhat** from Hermes Agent originals (MIT).
 - **`consulting-slide-design`:** Derived from Nous Research templates (`Apache-2.0`).
 - **`whatsapp-automation`:** Extended by **Manish Bhat** (MIT).

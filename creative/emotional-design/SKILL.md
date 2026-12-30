@@ -1,7 +1,7 @@
 ---
 name: emotional-design
 description: "High-craft UI for web, showcase, mobile, and desktop apps."
-version: 2.0.0
+version: 2.1.0
 author: Manish Bhat (derived from juliobsz's awwwards skill, evolved into Emotional Design)
 license: MIT
 ---
@@ -44,6 +44,7 @@ project's `DESIGN.md` when accessible; never hand an agent only a path or a CSS/
 | Target | Primary references to load | Skip |
 |---|---|---|
 | **Web App / SaaS / Dashboard / Tool** (Next.js, React, etc.) | `references/human-ux.md`, `references/nextjs.md` (or existing stack) | Page loaders, Lenis scroll-jacking, decorative WebGL, forced SplitText headings |
+| **Review / Authoring / Compliance / RAG Workbench** | `references/review-workbenches.md`, `references/human-ux.md` | Loaders, spectacle, silent truncation, `localStorage` reviewer edits |
 | **Showcase / Portfolio / Brand / Launch Film** | `references/showcase-and-motion.md`, `references/concepts.md`, `references/quality-bar.md`, `references/motion.md` (`webgl.md` only if earned) | Heavy app chrome, dashboard clutter, corner HUD slop |
 | **Mobile / Android App** (Material 3, Compose, Kotlin, Flutter, RN) | `references/mobile-android.md`, `references/human-ux.md` | Desktop-style centered dialogs, web-only `24px` tiny targets (use `48dp`), hover-dependent UI |
 | **Desktop App** (Tauri, Electron, Qt, GTK, native) | `references/desktop-apps.md`, `references/human-ux.md` | Multi-second splash loaders, stretched mobile cards, hidden shortcuts, heavy idle blur loops |
@@ -233,7 +234,9 @@ node $SKILL/scripts/audit.mjs http://127.0.0.1:4400/ > .shots/audit.txt
 - Run `shoot.mjs` and `audit.mjs` from the project root (`playwright` resolves from `cwd`;
   install Chromium via `npx playwright install chromium` if missing; install `axe-core` locally
   for offline QA). For headless-Chrome fallback without Playwright, see `references/quality.md`.
-- Treat `audit.mjs` `WARN` lines (em/en dashes, copy tells, positive `tabindex`) as triage hints.
+- Treat `audit.mjs` `WARN` lines (em/en dashes, copy tells, positive `tabindex`, leaked stack/DB
+  words, raw `snake_case` enums, single-line prose `<input>`s, Tailwind v4 `cursor: pointer`) as
+  shift-left code checks — fix real app defects before finishing.
 - Inspect **every screenshot**: desktop, mobile, reduced-motion, keyboard-focus (`k-*`), hover
   (`h-*` rest/hover pairs), and transition frames. Catch visual flaws scripts miss: duplicate
   CTAs, cramped `390px` header controls, misaligned underlines, clipped dialogs.
@@ -314,30 +317,16 @@ favicon, robots, sitemap. Deploy only after explicit user confirmation.
 - Design all real states: empty (status + hint + action), layout-matched loading skeleton, plain
   error + retry, inline + top-summary validation keeping typed values, undo toasts over nagging
   confirm dialogs. Doherty `< 400 ms` feedback, `120–250 ms` micro-transitions.
-- In authoring/review apps: avoid silent `slice(0, N)` truncation; keep master queues
-  collapsible and sticky viewport-bounded with internal scrolling; default reference panels
-  collapsed; jump cross-tab buttons to existing linked records first; use multi-line resizable
-  `<textarea>`s for prose (`>= 240px` primary drafts); keep stakeholder walkthrough guides
-  grounded in live data.
-- Data & workflow integrity: never merge unlinked arrays without a canonical ID; guard
-  mount-time selection effects against incoming `initialSelectedId`; verify every `fetch()`
-  path against `/openapi.json`; separate verbatim "Referred Citations" from AI "Suggested
-  Citations"; keep newest-first provenance logs distinguishing automated vs human vs external
-  entries; offer dual-pane side-by-side viewers for comparing contradicting documents and keep
-  source edits round-tripping in canonical format (`[HH:MM:SS] [PHASE] Speaker: text`); place
-  multi-file segment review checkpoints on their own route before derived tabs; unwrap API
-  object envelopes safely in JSX (avoid React error #31); show `unassigned / total` triage KPI
-  ratios summing cleanly to queue totals; make privacy/redaction toggles give unmistakable
-  immediate feedback.
-- Tailwind v4: add an **unlayered** CSS rule restoring `cursor: pointer` on enabled interactive
+- **Document / Case / Hearing / Compliance Review Workbenches:** load
+  `references/review-workbenches.md` (covers zero truncation, sentence-boundary excerpts,
+  collapsible sticky queues, DB-backed edits over `localStorage`, modal-first row editing, role
+  badging, unambiguous action verbs, intermediate multi-file gates, side-by-side compare modals,
+  canonical transcript formatting, transparent logos, zero stack/DB leaks, and pre-demo tenant
+  hygiene).
+- Tailwind v4: restore `cursor: pointer` **inside `@layer base`** on enabled interactive
   controls (`button:not(:disabled)`, `[role="button"|"tab"|"switch"]`, `a[href]`, `summary`,
-  `select:not(:disabled)`, inputs/labels) and `cursor: not-allowed` when disabled.
-- Render transparent logos directly at readable height (`h-10`–`h-11 w-auto object-contain`)
-  without shrinking square boxes; omit internal dev/DB badges from stakeholder nav.
-- When reviewing `.docx`/PDF stakeholder feedback, extract and inspect embedded images visually
-  first; flag garbled AI-generated mockup copy; list proposed wording edits numbered and apply
-  only user-approved items.
-- Maintain a manual UI change log during live review rounds so corrections feed `DESIGN.md`.
+  `select:not(:disabled)`, inputs/labels) and `cursor: not-allowed` when disabled — never
+  unlayered, so Tailwind utilities like `cursor-wait` or `cursor-grab` still win.
 - Verify live browser behavior (`getComputedStyle(el).cursor`, toggle states, exact `localhost`
   origin matching for credentialed cookies).
 
@@ -372,6 +361,7 @@ Load only the references needed for the current phase and platform (`engine.md`,
 | File | Read when |
 |---|---|
 | `references/human-ux.md` | **Phase 0–2 (always for UI/features/apps)**: emotional doctrine, clarity, progressive disclosure, GOV.UK forms, NN/g empty states, W3C COGA, WCAG 2.2 AA, Tailwind v4/shadcn craft |
+| `references/review-workbenches.md` | **Review / authoring / RAG / compliance apps**: zero truncation, sentence-boundary excerpts, sticky queues, DB-backed modal editing, role badging, pre-demo tenant hygiene |
 | `references/mobile-android.md` | **Mobile / Android apps**: Material 3, Compose/Kotlin, Flutter, React Native, thumb zones, edge-to-edge/IME insets, predictive back, haptics, `48dp` targets, TalkBack, offline states |
 | `references/desktop-apps.md` | **Desktop apps**: Tauri, Electron, Qt, GTK, native — `Cmd/Ctrl+K` palettes, split panes, window sizing/resize, menus/tray, native drag-drop, HiDPI, offline speed, low-RAM |
 | `references/judge-and-cook-loop.md` | **Mockups & bounded QA loops**: 9–12 visual refs, 3 mobile-checked mockups, numeric bar, cluster slop bans, fresh-context/cross-model judge, `ROUNDS.md`, strict round/time caps |

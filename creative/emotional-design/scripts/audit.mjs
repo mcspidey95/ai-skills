@@ -54,6 +54,17 @@ const TELLS = [
   [/\bwhere\s+(?:[^\s.!?]+\s+){1,3}meets?\s+[^\s.!?,;:]+/i, 'portfolio cliche'],
   [/\b(?:not|\w+n['’]t)\s+just\b[^.!?]{1,80}?\bbut\b/i, 'portfolio cliche'],
 ];
+// Shift-left app hygiene checks: catch repeat dev leaks, raw enums, and prose single-line inputs automatically.
+const DEV_LEAKS = [
+  [/\b(MongoDB|Qdrant|PostgreSQL|Postgres|DynamoDB|Supabase|Redis)\b/, 'internal storage/stack name in visible UI copy'],
+  [/\bon\s+blur\b/i, 'developer handler hint in visible UI copy'],
+  [/\blocalhost:\d+\b/i, 'localhost URL leaked in visible UI copy'],
+  [/\bUC[1-9]\b/, 'internal pilot code (UC#) in visible UI copy'],
+  [/\(Internal\)/i, 'internal label in visible UI copy'],
+  [/backed\s+by\s+[a-z]+_[a-z_]+/i, 'raw DB/collection reference in visible UI copy'],
+];
+const PROSE_FIELD_RE = /\b(summary|rationale|notes?|description|reason|comments?|feedback|excerpt|clause|justification)\b/i;
+const RAW_ENUM_RE = /\b[a-z]{2,}(?:_[a-z0-9]{2,})+\b/;
 
 // Crawl
 const pages = new Map(); // url → html
@@ -120,6 +131,23 @@ for (const [u, html] of pages) {
   if (dashes) add('WARN', where, `${dashes} em/en dash(es) in visible text (style hint: often reads as AI tell; ignore if intentional)`);
   for (const re of PLACEHOLDERS) if (re.test(text) || re.test(head)) add('FAIL', where, `placeholder content: ${re}`);
   for (const [re, why] of TELLS) { const m = text.match(re); if (m) add('WARN', where, `${why}: "${m[0]}"`); }
+  // Shift-left UI copy & input checks (exclude <code>/<pre> blocks so docs/tutorials stay clean).
+  const uiOnlyText = strip(html.replace(/<head[\s\S]*?<\/head>/i, '').replace(/<(code|pre)[\s\S]*?<\/\1>/gi, ' '));
+  for (const [re, why] of DEV_LEAKS) { const m = uiOnlyText.match(re); if (m) add('WARN', where, `${why}: "${m[0]}"`); }
+  for (const m of html.matchAll(/<(button|span|option|label)\b[^>]*>([^<]{3,40})<\/\1>/gi)) {
+    const labelTxt = m[2].trim();
+    const em = labelTxt.match(RAW_ENUM_RE);
+    if (em && !/\.(json|md|pdf|docx|csv|py|ts|tsx|js|mjs|css|html|png|jpg|svg)$/i.test(em[0]) && !/@/.test(labelTxt)) {
+      add('WARN', where, `possible raw snake_case enum in <${m[1]}>: "${em[0]}" (map to plain English)`);
+      break;
+    }
+  }
+  for (const tag of html.match(/<input\b[^>]*>/gi) || []) {
+    const type = (attr(tag, 'type') || 'text').toLowerCase();
+    if (type !== 'text') continue;
+    const hint = [attr(tag, 'name'), attr(tag, 'id'), attr(tag, 'placeholder'), attr(tag, 'aria-label')].filter(Boolean).join(' ');
+    if (PROSE_FIELD_RE.test(hint)) add('WARN', where, `single-line <input> used for prose field ("${hint.slice(0, 50)}") — prefer resizable <textarea>`);
+  }
   // The same sentence twice on one page reads as filler (e.g. hero line repeated in about).
   const body = html.replace(/<head[\s\S]*?<\/head>/i, '').replace(/<script[\s\S]*?<\/script>/gi, '');
   const sentences = [...body.matchAll(/<(p|h[1-6]|li|blockquote|figcaption|dd)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
@@ -189,8 +217,29 @@ for (const [u, html] of pages) {
   for (const x of new Set(css)) {
     const c = await size(x);
     tally.css += c.bytes;
+    const cssText = c.body.toString();
+    // Tailwind v4 cursor affordance check: flag missing pointer rule or risky unlayered override.
+    if (/--tw-|@layer\s+base/.test(cssText)) {
+      if (!/button[^{]*\{[^}]*cursor\s*:\s*pointer/i.test(cssText)) {
+        add('WARN', where, `Tailwind v4 stylesheet ${path.basename(x)} has no button cursor:pointer rule (add inside @layer base)`);
+      }
+      // Strip @layer base { ... } with proper brace depth so multi-rule base layers never false-positive.
+      let unlayered = cssText;
+      const lm = unlayered.match(/@layer\s+base\s*\{/);
+      if (lm) {
+        let depth = 0, start = lm.index, end = start;
+        for (let i = cssText.indexOf('{', start); i < cssText.length; i++) {
+          if (cssText[i] === '{') depth++;
+          else if (cssText[i] === '}' && --depth === 0) { end = i + 1; break; }
+        }
+        unlayered = cssText.slice(0, start) + cssText.slice(end);
+      }
+      if (/(?:^|})\s*button(?:\s*,\s*[^{]+)?\s*\{[^}]*cursor\s*:\s*pointer/i.test(unlayered)) {
+        add('WARN', where, `unlayered button cursor:pointer rule in ${path.basename(x)} may override cursor-wait/disabled utilities — move into @layer base`);
+      }
+    }
     // Fonts the latin page will fetch: @font-face without unicode-range or covering basic latin.
-    for (const face of c.body.toString().match(/@font-face\s*{[^}]+}/g) || []) {
+    for (const face of cssText.match(/@font-face\s*{[^}]+}/g) || []) {
       const range = face.match(/unicode-range:\s*([^;}]+)/)?.[1];
       if (range && !/U\+0000|U\+0020|U\+00?20-/i.test(range)) continue;
       const f = face.match(/url\(["']?([^"')]+\.(?:woff2?|ttf|otf))/)?.[1];

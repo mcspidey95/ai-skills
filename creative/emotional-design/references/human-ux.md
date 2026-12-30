@@ -78,12 +78,14 @@ Design every view as if the reader is **non-technical, distracted, and has 30 se
   simplify the feature set instead of nesting more drawers/tabs/modals.
   - Use *staged disclosure* (linear steps) for sequential tasks (onboarding, checkout, wizards).
   - Keep *interdependent* decisions on one screen so users aren't flipping back and forth.
-- **Mental-model language (no internal jargon or raw enums):**
+- **Mental-model language (no internal jargon, stack names, or raw enums):**
   Use the words users think in, not database or industry acronyms (e.g. "Change my insurance",
-  not "Request QLE"). Never render raw `snake_case` backend/database enum values (such as
-  `draft_review`, `ai_drafted`, `pending_review`) in visible labels, filters, or badges — map
-  every enum through a single plain-English label helper (`label`, `tone`, optional `hint`).
-  Explain domain terms once in context if they are legally required.
+  not "Request QLE"). Never expose `snake_case` enums (`draft_review`, `ai_drafted`), internal
+  stack/storage words (`MongoDB`, `Qdrant`, `on blur`, collection names), or pilot codes
+  (`UC1`, `(Internal)`) in visible labels, subtitles, hints, or badges — map every enum through
+  a plain-English label helper. Pick action verbs that match what actually happens (`Request
+  Missing Form`, not `Add` when it doesn't upload). For document/compliance review workbenches,
+  also load `references/review-workbenches.md`.
 - **Tabs over endless scroll for distinct tasks:** In research with non-expert users, clear
   top-level tabs help orient what exists inside a complex view without losing context in a
   long scroll.

@@ -33,6 +33,7 @@ Interrogates conversation exchanges to uncover hidden subtext, genuine emotional
 
 ② **Assess Emotional & Romantic Temperature**:
    - **Calibrate by Relationship Duration & Register**: Always state thread age up front (days vs months) and separate playful/ironic internet banter (mock drama, `:3`, chaotic teasing) from durable attachment — never hype week-one chemistry as deep commitment.
+   - **Do Not Literalize Banter Impairment Claims**: Treat casual `"I'm drunk"`, `"high"`, or `"so dumb"` lines in playful banter as unverified framing unless behavioral markers agree (slurred typos, broken coherence, forgotten context). Check coherence first and label claimed impairment as claimed rather than asserting intoxication as the cause of a decision or tone shift — users often exaggerate tipsiness deliberately to lighten a stressed counterpart's mood.
    - **Romantic / Fondness Indicators**:
      - Unprompted micro-updates (sharing mundane life moments simply to maintain connection).
      - Vowel elongation (`heyyy`, `soooo`) and affective emojis/reactions (`❤️`, `💗`, `🥺`, `🥰`, `✨`).

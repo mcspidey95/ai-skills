@@ -39,6 +39,7 @@ Completion check before saving: confirm zero `{{` or `[MISSING:` tokens remain i
 ① **Ingest & Clean Log Data**:
    - Parse timestamps, senders, and message bodies.
    - Filter out system notices ("Messages and calls are end-to-end encrypted", "User joined the server").
+   - Exclude URL-only GIF/media messages before computing word counts, mean/median words/msg, and casing percentages (raw URLs skew prose metrics; count GIF/media links separately).
    - Segment into 1-on-1 vs group chat contexts.
 
 ② **Deconstruct the 5-Layer Idiolect**:

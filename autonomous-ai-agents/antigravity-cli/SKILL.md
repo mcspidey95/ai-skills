@@ -84,13 +84,17 @@ Antigravity IDE and `agy` read skills and rule files from three linked locations
 2. Workspace skill symlinks (`<workspace>/.agent/skills/`) across `{{WORKSPACE_PATHS}}` (check for dangling symlinks with `find <workspace>/.agent/skills -xtype l`).
 3. Mirrored `GEMINI.md` files (`~/.gemini/GEMINI.md` and workspace copies under `{{WORKSPACE_PATHS}}`).
 
+Search only active Antigravity config/workspace paths before deleting — leave unrelated repo archives untouched unless explicitly asked.
+
 ## Pitfalls
+- **Create `--dir` before invoking the wrapper** (`mkdir -p <dir> && {{AGY_WRAPPER}} ... --dir <dir>`): wrappers that run `cd <dir>` immediately exit 1 if the directory does not exist yet (and a separate parallel `mkdir` can race past it).
+- **Share helpers and run a consistency pass for parallel workers:** When launching parallel `agy` workers to produce companion documents or artifacts, share one common asset/layout helper up front when visual parity matters and run one final side-by-side structural and visual consistency pass across all outputs after they finish — independent workers diverge on unpinned styling, naming, and layout details.
 - **Avoid inline backticks or `${...}` in double-quoted briefs:** Write multi-paragraph prompts to a scratch file and pass `"$(cat brief.txt)"` so bash does not expand them before `agy` sees the prompt.
-- **Inline critical UI/architecture rules in redesign briefs:** Do not rely on file paths or token checklists alone — `agy` may fall back to an older built-in skill and produce a flat visual reskin instead of fixing hierarchy, navigation, and click depth.
+- **Inline critical UI/architecture rules in redesign briefs:** Do not rely on file paths or token checklists alone — `agy` may fall back to an older built-in skill and produce a flat visual reskin instead of fixing hierarchy, navigation, and click depth. Paste the governing skill's core rules, semantic color/priority map, and concrete IA/reading-order blueprint inline inside the brief, explicitly instruct `agy` to ignore conflicting older built-in skills, and reference `SKILL.md`, `references/`, and `DESIGN.md` when present.
 - **Check live systemd execution paths before delegating edits:** Inspect `systemctl --user cat <unit>` and patch the live file in place, then sync back to repo copies.
-- **`agy` print mode emits log lines before JSON:** Shims should parse the last JSON line.
+- **`agy` print mode emits log lines before JSON:** Shims should parse the last JSON line. (`agy -p` in a fresh temp dir works for pure chat; `--mode plan` keeps it read-only.)
 - **Never run `pkill -f agy-shim`** from a shell whose own command line matches the pattern.
-- **Full-stack API integration order:** Build and smoke-test backend first, then paste exact live enum casings and response shapes into the frontend brief to prevent Pydantic 422 mismatches and UI runtime crashes.
+- **Full-stack API integration order:** Build and smoke-test backend first, then paste exact live enum casings and nested JSON response shapes (verified via a quick probe, not guessed from docstrings) into the frontend brief and instruct `agy` to read the route files before typing API clients — prevents Pydantic 422 casing mismatches and React #31 object-as-child runtime crashes.
 - **Large 10+ file rebuilds can hit foreground timeouts (exit 124):** Split huge overhauls into focused batches. After exit 124 or mid-run 429 (exit 3), inspect what already landed (`git status -s` / `ls -lt`), list completed files as do-not-redo, and finish only the remaining files.
 - **Guard optional heavy imports:** Tell `agy` explicitly to guard optional heavy module-level imports and never print or hardcode `.env` secrets.
 - **State explicit write order for greenfield script + test tasks** ("write implementation first, then tests, then run checks once — skip TDD loops unless requested") so a single turn does not time out before creating files.

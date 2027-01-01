@@ -1,6 +1,6 @@
 ---
 name: technical-interview-evaluator
-description: "Use when evaluating technical interview recordings or CVs."
+description: "Use when evaluating interviews, CVs, or take-home tests."
 version: 1.0.0
 author: Manish Bhat
 license: MIT
@@ -150,6 +150,37 @@ Assign one of four standard verdicts:
   - *Core Backend / Web Track*: Structured software hygiene, deterministic CRUD endpoints, data pipeline sanitization, and UI integration.
   - *AI Systems / Applied ML Track*: Strong mathematical ownership, independent debugging stamina, and defensive prompt/agent engineering.
   - *Enterprise / Client Track*: Demonstrated production scale, autonomous command across inference/queues/APIs, and relevant regional work authorization.
+
+---
+
+## Phase 6.5: Take-Home Puzzle Zip Protocol (AI-Native Pre-Interview Screen)
+
+When screening junior or intern builders before spending time on live interviews, pair a builder-friendly JD with a **self-contained, zero-hand-holding puzzle zip** (~3–5 hours work, 48-hour window, no clarification calls):
+
+0. **JD Self-Check & Builder Tone (Filter In Real Builders, Out Tourists):**
+   - Never list bare stack buzzwords ("know Python, React, AI") — freshers assume A-to-Z mastery and skip applying. Include a short **"Do You Actually Qualify? (30-Second Honesty Check)"** translating each skill into concrete day-1 behaviors (e.g., reading a 100-line FastAPI file & traceback without panicking, knowing HTTP `200`/`400`/`404`/`500`, iterating past `"fix it pls"` when AI output breaks, cringing at cramped UIs, clear spoken English without requiring a fancy accent).
+   - Keep both JD and assignment README **fun, human, and lightly playful** (dry builder humor, "learn something & enjoy the puzzle" framing — never corporate HR "rockstar ninja" fluff).
+
+1. **Five-Signal Challenge Structure:**
+   - **Starter Backend Bug Hunt (FastAPI + SQLite):** Provide working CRUD endpoints with 3–5 subtle, realistic planted bugs (wrong filter column, alphabetical instead of ranked sorting, missing `None` -> 404 check causing 500, misconfigured CORS origin, missing input validation/normalization). Remove all `# BUG:` hint comments before packaging.
+   - **One Real AI Feature + Dirty Input:** Require one small AI extraction/triage endpoint returning a strict JSON schema persisted to SQLite. Support any free LLM API via env var **and** require a deterministic no-key fallback mode so evaluators run submissions immediately without credentials. Seed `sample_data/` with realistic messy text: duplicates, vague requests (`needs_clarification: true`), and a prompt-injection note concealing a real high-priority incident.
+   - **Client-Ready UI Upgrade:** Supply a deliberately bare HTML stub so candidates can upgrade it (or build React/Next.js). Grade visual hierarchy, spacing, responsive layout, search/filter/CRUD, loading/empty/error states, and visual highlighting of ambiguous items.
+   - **Verbatim Prompt Log & Original Idea (`AI_WORKFLOW.md`):** Require 3–5 exact verbatim prompts used (not polished summaries), one real AI mistake they caught and fixed, and **1 bold original product or workflow idea** — explicitly ban generic boilerplate like "add unit tests / Docker / better CSS."
+   - **Unscripted Spoken Walkthrough (`walkthrough` 2–3 min audio/video):** Combine a brief build tour + design rationale + one on-the-spot client outage curveball + **one constraint-bound open-ended real-world puzzle with multiple valid solutions** (e.g., tight budget, no new app install, zero enterprise software) requiring 2–3 genuinely different approaches including one out-of-the-box idea and a pragmatic launch pick. This filters out scripted AI answers and checks client-ready spoken clarity without requiring a fancy accent.
+
+2. **Packaging & Verification Hygiene:**
+   - Keep candidate zip and private evaluator sheet strictly separated — never bundle the rubric or answer key inside the candidate zip.
+   - **Ship two JD variants when both recruiter and personal posting are planned:** strip the contact/apply box from the recruiter PDF (so they attach their own intake channel), and keep a separate public/social copy carrying your team's contact email — always verify domain spelling against existing project docs before publishing (voice dictation frequently drops doubled letters in domain names).
+   - **Enforce an unambiguous hard deadline:** state **48 hours exact** (with explicit timezone) from the zip-send timestamp with zero grace ("even 1 minute late is an automatic pass") in both the candidate `README.md` and the recruiter handoff note so final-year applicants aren't unfairly blocked by a 24h sprint while punctuality stays strict.
+   - Make submission format unambiguous so recruiters can forward the zip verbatim with zero follow-up: specify return filename (`FirstName_LastName_<Project>.zip`), accepted walkthrough formats (`.mp4`/`.m4a`/`.mp3` or unlisted link), and delivery rule (direct email/messaging if under 100 MB; cloud share view-link if larger).
+   - Run `py_compile` plus a live `TestClient` check against a scratch DB path to confirm the starter app boots cleanly and every planted bug actually reproduces as documented in the answer key.
+   - Purge scratch `.db` files and `__pycache__/` before archiving, exclude `node_modules/`, `venv/`, `.env`, and secrets from both starter and submission instructions, and verify the archive with `zipfile.testzip()`.
+
+3. **Private 100-Point Scorecard, AI-Readout Detection & Anti-Cheating Gate:**
+   - Weight spoken clarity + unscripted problem-solving highest (e.g., 30 pts) alongside backend bugs (15), AI feature & edge cases (20), UI taste (20), and prompting + original idea (15).
+   - **Spot AI readouts / scripted audio in 15 seconds:** Flag flat even pacing with zero pauses or self-corrections, AI vocabulary fingerprints (*"leveraging," "seamlessly," "robust and scalable," "firstly/secondly"*), eye/cursor tracking another window on video, generic concept talk with zero code-level specifics, and suspiciously symmetrical parallel headings on the open-ended puzzle. Reward natural thinking beats, genuine excitement/humor over bugs they caught, honest unknowns, and messy real-world details.
+   - Set hard auto-fail gates: missing/unintelligible/obviously scripted walkthrough, obeying the prompt injection silently, hardcoded secrets, or unrunnable submission from their own `SUBMISSION_NOTES.md`.
+   - Always pair take-home YES picks with a short live interview — flip one constraint on their open-ended puzzle or ask for a live prompt/code tweak to confirm genuine authorship, and save compensation/hours/agreement terms for that stage.
 
 ---
 

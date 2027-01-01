@@ -44,7 +44,7 @@ Reuse the same token counts and report a band instead of a single point estimate
 | 50% cache hit | Implicit-only caching misses on some prefixes |
 | 0% cache hit | Uncached input billed at full rate |
 
-For each scenario: `uncached_input = input + cache*(1-hit)`, `cached = cache*hit`, then apply the cost formula. Report the multiplier vs the current model and call out the main driver (usually cached-input rate).
+For each scenario: `uncached_input = input + cache*(1-hit)`, `cached = cache*hit`, then apply the cost formula. Report the multiplier vs the current model and call out the main driver (usually cached-input rate). When quoting a blended rule-of-thumb multiplier (e.g. "~10x cheaper"), always state the cache-hit mix assumption.
 
 Note caveats briefly: tokenizer differences shift counts slightly; thinking-token volume varies by model; free tiers cost $0 but are rate-limited.
 

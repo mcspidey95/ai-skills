@@ -45,7 +45,7 @@ This is not a generic scratchpad — it is a persistent, interlinked knowledge g
 ### Law 1: Search Before Spawn (Deduplication First)
 - **Never** blindly create a new note without searching first.
 - Always run content and filename searches across `{{VAULT_PATH}}` before creating anything.
-- For `People/` lookups, also list `People/` or check common spelling/transliteration variants — an exact-string match misses dossiers saved under alternate spellings and creates duplicates.
+- For `People/` lookups, also list `People/` or check common spelling/transliteration variants (e.g. `t`/`th`, `i`/`ee`, `v`/`w`) — an exact-string match misses dossiers saved under alternate spellings and creates duplicates. Similarly, when a voice-dictated title misses on exact-string search, list the likely domain folder or search generic domain keywords instead of trusting the raw spelling.
 - If a related note, entity, or person exists, **enrich and update the existing file** instead of spawning duplicates, fragments, or parallel stubs.
 
 ### Law 2: Semantic Domain Clustering & Agent Isolation
@@ -152,6 +152,8 @@ Do **not** spawn dated `YYYY-MM-DD.md` files for recurring automated jobs. Maint
 ### Law 15: Interactive Trackers & Checklists
 - Put media queues, game backlogs, and multi-week goals under `Gaming/` or `Life/`, linked to `[[Personal]]`, using `- [ ]` checkboxes.
 - For long projects or live-service games with a deadline, build a linear phase-by-phase checklist from the current checkpoint with explicit skip/stop caps.
+- When explaining domain-specific mechanics (e.g. combat rotations, character kits, or team synergies) in chat or cheat sheets, translate jargon into plain-English effects, pairings, and on-screen visual cues (trigger, what to watch for, effect).
+- When recording progress in an interactive checklist, update frontmatter `updated:`, the top summary / quick-reference card, `Done So Far`, and the active phase header alongside ticked `[x]` boxes so top-level summaries never stay stale.
 
 ### Law 16: End-of-Task Write-Back Mandate
 - Durable facts, decisions, infra changes, and preferences belong in the vault, not stranded in chat history.
@@ -190,11 +192,12 @@ Do **not** spawn dated `YYYY-MM-DD.md` files for recurring automated jobs. Maint
 
 - **Search first:** `search_files(path="{{VAULT_PATH}}", pattern="...", target="content|files")`.
 - **Read:** `read_file` with absolute path.
-- **Patch:** Use surgical edits for updating existing notes and dossiers.
+- **Patch:** Use surgical edits for updating existing notes and dossiers. For interactive checklists ticked between turns, re-read the live file right before rewriting/reorganizing and preserve every `[x]` verbatim; if a patch reports a fuzzy match, inspect the unified diff to confirm no user-checked items reverted to `[ ]`.
 - **Create:** Only after verifying no duplicate exists, with complete YAML frontmatter.
 - **Verify status claims against live state:** Cross-check roadmap checkboxes against actual running services/crons/config (and `{{SECONDARY_HOST_CMD}}` if multi-node) before reporting capabilities as live.
+- **Daily Task & Pending-List Reconciliation:** Never rely on `Inbox/Tasks.md` alone when asked what is pending. When asked for items from a hand-off session, check split-session handoffs (`Handoff/Session-*.md`) alongside main handoff notes and follow cross-references into `{{SCRATCHPAD_NOTE}}` read-only per Law 8. Cross-check in parallel: (1) recent session DB logs (last 24–48h, including oneshot/mobile sessions) to separate already-shipped work from open items; (2) `{{SCRATCHPAD_NOTE}}` read-only (honoring partial range requests); (3) active cron jobs and governing domain notes for due-month deadlines or conflicting reminders; (4) live messaging over a 2–3 day window for tagged files or unanswered asks; and (5) `git status -sb` before listing pending pushes as open.
 - **Separate attachments from `.md` edges:** In vault audit scripts, index non-markdown attachments (`.opus`, `.png`, `.pdf`) separately so valid embeds are not flagged as broken links.
 - **Archive instead of deleting retired docs:** Move deprecated notes to `Archive/` with a `> [!warning] DECOMMISSIONED YYYY-MM-DD — <reason>. Kept for history only.` banner, then update live references across hubs and tables (leave historical logs untouched).
 - **Audience-split docs (`Public/` vs `Projects/`):** Keep jargon-free shareable overviews in `Public/` with bidirectional links to deep specs in `Projects/`.
 - **Push long docs to screen:** When asked for full details on an existing note, summarize highlights in chat and open the note on the user's active screen instead of dumping a wall of text.
-- **Save resumable session anchors (optional):** In project notes where work pauses mid-flight, log the session ID and resume command plus a short "Where we left off" line marking pending approvals.
+- **Save resumable session anchors (optional):** In project notes where work pauses mid-flight, read `$HERMES_SESSION_ID` and fetch the title from `~/.hermes/state.db` (`SELECT id, title FROM sessions WHERE id='<id>';` — `sessions` has neither `created_at` nor `last_active_at` columns), then add a resume block listing both `hermes --resume <id>` (CLI) and `/resume <id>` (TUI) plus a short "Where we left off" line marking gate-blocked or unapproved actions as pending.

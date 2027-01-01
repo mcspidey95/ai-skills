@@ -35,7 +35,7 @@ Completion check before saving: confirm zero `{{` or `[MISSING:` tokens remain i
 
 | User Phrase / Intent | Mode | Load & Run |
 | :--- | :--- | :--- |
-| **"deep analyze <person>"** / **"full dossier <person>"** / "full deep analysis" | Full Dossier | `chat-profiler` + `relational-intent-decoder` + `chat-safety-forensics` + `persona-mimic` + Self-Mirror Coaching (see workflow below) |
+| **"deep analyze <person>"** / **"full dossier <person>"** / **"perform person intelligence on <person>"** / "full deep analysis" | Full Dossier | `chat-profiler` + `relational-intent-decoder` + `chat-safety-forensics` + `persona-mimic` + Self-Mirror Coaching (see workflow below) |
 | **"profile <person>"** / "how do they text" | Style Profile | `chat-profiler` only |
 | **"decode <person>"** / "what did they mean" / "are they mad" | Subtext & Intent | `relational-intent-decoder` only |
 | **"safety check <person>"** / "scam check" / "is this them" | Safety & Forensics | `chat-safety-forensics` only |
@@ -52,7 +52,9 @@ When triggered, execute **all** steps in order so no section is silently skipped
 
 1. **Archive & Compute Hard Metrics First (Deterministic):**
    - Load the full available chat archive (do not sample only recent lines when the full log exists).
-   - Compute exact counts in Python (never eyeball math in prose): message counts, word counts, mean words/msg, word & message effort ratios, GIF/sticker/media counts, session count (>4h gap), initiator/closer balance, median/p25/p75 reply latency, burstiness (msgs/turn, multi-msg %), question rates, and peak active hours.
+   - Compute exact counts in Python (never eyeball math in prose): message counts, word counts, mean/median words/msg, word & message effort ratios, GIF/sticker/media counts, session count (>4h gap), initiator/closer balance, median/p25/p75 reply latency, burstiness (msgs/turn, multi-msg %), question rates, and peak active hours.
+   - **Strip URL-only GIF/link messages from text word counts and lowercase % calculations** (counting GIF/media host URLs such as Tenor or Klipy links as prose inflates word counts and skews casing ratios; track GIFs/media separately).
+   - Compute per-day mean word length / lowercase % across active days to check stylometric consistency (detects sudden register ruptures or impersonation even in short archives).
 2. **Load All 4 Core Skills:**
    - Call `skill_view` for `chat-profiler`, `relational-intent-decoder`, `chat-safety-forensics`, and `persona-mimic`.
 3. **Run the 7-Section Full Dossier Output:**
@@ -67,8 +69,10 @@ When triggered, execute **all** steps in order so no section is silently skipped
    - For archives >1,000 messages or multi-month logs, split drafting into two passes (Pass 1: Sections 1–5; Pass 2: Sections 6–7) so nothing gets truncated or shallow.
 5. **Persist to Obsidian:**
    - Search `{{VAULT_PATH}}/People/` first (including spelling variants) and enrich/update `{{VAULT_PATH}}/People/<Name>.md` cleanly. Keep raw archive paths referenced at the bottom.
+   - When syncing durable self-insights into `{{USER_PROFILE_NOTE}}`, place them under a matching `### 💬 Relational Mirror: Texting with <Name>` section.
 
 ## Guardrails
 - Never fabricate longitudinal eras, conflict profiles, or romantic certainty from short or playful-only threads.
 - Keep zero-sugarcoating honesty on both sides (highlight the user's own eagerness/fixer patterns alongside the other person's signals).
+- Check the chat archive and the user's own profile note before recommending platform/app swaps in coaching — never nudge the user to reinstall an app they intentionally deleted when voice calls or in-app steps work cleanly.
 - Surface acute safety/impersonation/distress findings immediately at the top of the reply even before the full dossier.

@@ -307,7 +307,9 @@ favicon, robots, sitemap. Deploy only after explicit user confirmation.
 **First frame & states**
 - First frame after any loader is the best frame — never fade a hero or launch clip in from black.
 - If background shifts (scroll/theme/chapter), all text tracks one global `<html>` token.
-- Keep corner UI clear of content; ensure legible scrims or `mix-blend-mode: difference` over media.
+- Keep corner UI clear of content; ensure legible scrims or `mix-blend-mode: difference` over media. **Never float low-opacity cutout illustrations or clipart watermarks behind interactive hero buttons** — they collide visually and read as rough demo placeholders. Isolate hero photography behind a deep directional editorial scrim (or clean subtle vector contour lines), dock CTAs in a dedicated high-contrast area, and verify layouts cleanly at `125%` desktop scaling plus narrow mobile widths.
+- When an operational table page holds only 1–3 demo/pilot rows, avoid leaving an empty lower desert: pair a clean scale/schema footer bar on the table with a compact, real-data workflow/reference strip below the fold (never fabricated metrics), and check KPI subtitles for duplicated wording.
+- When capturing screenshots after a live edit on a dev server, explicitly reload the tab and wait before capturing (or confirm the new visual diff) so HMR lag never fools QA into critiquing a stale frame.
 - Design no-GL / reduced-motion intentionally — many visitors and crawlers see it first.
 
 **Web app / SaaS craft (see `references/human-ux.md` for full specs)**
